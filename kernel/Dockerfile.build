@@ -1,0 +1,4 @@
+FROM alpine:3.20
+RUN apk add --no-cache build-base bison flex bc perl elfutils-dev openssl-dev \
+    linux-headers kmod unzip curl
+WORKDIR /src

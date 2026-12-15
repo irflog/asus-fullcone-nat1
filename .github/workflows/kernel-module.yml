@@ -1,0 +1,36 @@
+name: Kernel Module (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Router model
+        default: RT-BE86U
+      gpl_version:
+        description: Asus GPL archive suffix
+        default: "300610239125"
+      gpl_url:
+        description: Optional override GPL URL
+        default: ""
+
+jobs:
+  build-module:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - name: Build xt_ASUS_FULLCONE_NAT1.ko
+        run: |
+          docker build --platform linux/arm64 -f kernel/Dockerfile.build -t asus-fullcone-nat1-kernel-build .
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/src" -w /src \
+            -e MODEL='${{ inputs.model }}' \
+            -e GPL_VERSION='${{ inputs.gpl_version }}' \
+            -e GPL_URL='${{ inputs.gpl_url }}' \
+            asus-fullcone-nat1-kernel-build sh -c './scripts/build-module.sh'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-artifacts
+          path: |
+            dist/xt_ASUS_FULLCONE_NAT1.ko
+            dist/xt_ASUS_FULLCONE_NAT1.abi

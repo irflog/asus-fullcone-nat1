@@ -1,0 +1,21 @@
+[package]
+name = "asus-fullcone-nat1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "ASUS BE-series router Full Cone (NAT1) plugin for Asuswrt / Asuswrt-Merlin 3006"
+
+[[bin]]
+name = "asus-fullcone-nat1"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

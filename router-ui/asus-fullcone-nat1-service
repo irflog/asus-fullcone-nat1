@@ -1,0 +1,33 @@
+#!/bin/sh
+
+set -u
+
+case "$0" in
+    */*) ADDON=${0%/*} ;;
+    *) ADDON=. ;;
+esac
+ASUS_FULLCONE_NAT1="$ADDON/asus-fullcone-nat1"
+WEBUI="$ADDON/asus-fullcone-nat1-webui"
+
+. /usr/sbin/helper.sh
+
+case "${1:-}:${2:-}" in
+    restart:asus_fullcone_nat1)
+        [ -d /tmp/asus-fullcone-nat1 ] || mkdir -p /tmp/asus-fullcone-nat1 2>/dev/null || true
+        exec 8>/tmp/asus-fullcone-nat1/action.lock
+        /usr/bin/flock -x 8 2>/dev/null || true
+
+        action=$(am_settings_get asus_fullcone_nat1_action 2>/dev/null | head -n 1)
+        mode=$(am_settings_get asus_fullcone_nat1_scope_mode 2>/dev/null | head -n 1)
+        devices=$(am_settings_get asus_fullcone_nat1_scope_devices 2>/dev/null | head -n 1)
+        enabled=$(am_settings_get asus_fullcone_nat1_enabled 2>/dev/null | head -n 1)
+        interval=$(am_settings_get asus_fullcone_nat1_reconcile_interval 2>/dev/null | head -n 1)
+        stun=$(am_settings_get asus_fullcone_nat1_stun_servers 2>/dev/null | head -n 1)
+        extra=$(am_settings_get asus_fullcone_nat1_extra_cidrs 2>/dev/null | head -n 1)
+
+        [ -x "$ASUS_FULLCONE_NAT1" ] || exit 0
+
+        "$ASUS_FULLCONE_NAT1" ui-action "${action:-save}" "${enabled:-0}" "${mode:-all}" "${devices:-}" "${interval:-}" "${stun:-}" "${extra:-}" >/dev/null 2>&1 || true
+        [ -x "$WEBUI" ] && "$WEBUI" refresh >/dev/null 2>&1 || true
+        ;;
+esac

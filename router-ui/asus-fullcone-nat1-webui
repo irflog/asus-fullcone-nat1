@@ -1,0 +1,204 @@
+#!/bin/sh
+
+set -u
+
+case "$0" in
+    */*) ADDON=${0%/*} ;;
+    *) ADDON=. ;;
+esac
+MENU=/tmp/menuTree.js
+WEBROOT=/www/user
+TITLE="Full Cone (NAT1)"
+TAB="Full Cone (NAT1)"
+PAGE_SRC="$ADDON/asus-fullcone-nat1.asp"
+LOCATION="$($ADDON/asus-fullcone-nat1 config-value menu_location 2>/dev/null)"
+[ -n "$LOCATION" ] || LOCATION=wan
+
+. /usr/sbin/helper.sh
+
+write_status() {
+    [ -x "$ADDON/asus-fullcone-nat1" ] || return 0
+    tmp="$WEBROOT/.asus_fullcone_nat1_status.$$"
+    if "$ADDON/asus-fullcone-nat1" status-json > "$tmp" 2>/dev/null; then
+        chmod 644 "$tmp" 2>/dev/null || true
+        mv -f "$tmp" "$WEBROOT/asus_fullcone_nat1_status.json" 2>/dev/null || rm -f "$tmp"
+    else
+        rm -f "$tmp"
+    fi
+}
+
+lock_webui() {
+    exec 9>/tmp/addonwebui.lock
+    /usr/bin/flock -x 9 2>/dev/null || true
+}
+
+find_page() {
+    WEB_PAGE=
+    for title_file in "$WEBROOT"/user*.title; do
+        [ -f "$title_file" ] || continue
+        [ "$(sed -n '1p' "$title_file")" = "$TITLE" ] || continue
+        WEB_PAGE=${title_file##*/}
+        WEB_PAGE=${WEB_PAGE%.title}.asp
+        return
+    done
+}
+
+remove_menu_entry() {
+    [ -f "$MENU" ] || return 0
+    sed -i '/tabName: "Full Cone (NAT1)"/d' "$MENU"
+    sed -i '/tabName: "Full Cone NAT"/d' "$MENU"
+}
+
+cleanup_legacy_ui() {
+    for title_file in "$WEBROOT"/user*.title; do
+        [ -f "$title_file" ] || continue
+        title=$(sed -n '1p' "$title_file" 2>/dev/null || true)
+        case "$title" in
+            "NAT1"|"Full Cone NAT")
+                page=${title_file##*/}
+                page=${page%.title}.asp
+                rm -f "$WEBROOT/$page" "$title_file"
+                ;;
+        esac
+    done
+    rm -f "$WEBROOT/nat1_status.json" "$WEBROOT"/.nat1_status.* 2>/dev/null || true
+    if [ -f "$MENU" ]; then
+        sed -i '/tabName: "Full Cone NAT"/d' "$MENU"
+    fi
+}
+
+anchor_for_location() {
+    case "$LOCATION" in
+        firewall) echo 'Advanced_Firewall_Content.asp' ;;
+        tools) echo 'Tools_OtherSettings.asp' ;;
+        addons) echo '' ;;
+        *) echo 'Advanced_NATPassThrough_Content.asp' ;;
+    esac
+}
+
+menu_in_location() {
+    [ -f /www/require/modules/menuTree.js ] || return 1
+    anchor=$(anchor_for_location)
+    if [ "$LOCATION" = "addons" ]; then
+        awk '
+            /tabName: "Help & Support"/ { support = NR }
+            index($0, "tabName: \"Full Cone (NAT1)\"") { entry = NR }
+            END { exit !(support > 0 && entry > 0 && entry < support && entry >= support - 2) }
+        ' /www/require/modules/menuTree.js 2>/dev/null
+        return $?
+    fi
+    awk -v anchor="$anchor" '
+        index($0, anchor) { a = NR }
+        index($0, "tabName: \"Full Cone (NAT1)\"") { entry = NR }
+        END { exit !(a > 0 && entry > a && entry <= a + 2) }
+    ' /www/require/modules/menuTree.js 2>/dev/null
+}
+
+bind_menu() {
+    [ -f "$MENU" ] || return 0
+    umount /www/require/modules/menuTree.js 2>/dev/null || true
+    mount -o bind "$MENU" /www/require/modules/menuTree.js
+}
+
+insert_menu_entry() {
+    case "$LOCATION" in
+        firewall)
+            if grep -q 'url: "Advanced_Firewall_Content.asp"' "$MENU" 2>/dev/null; then
+                sed -i "/url: \"Advanced_Firewall_Content.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            else
+                sed -i "/url: \"Advanced_BasicFirewall_Content.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            fi
+            ;;
+        tools)
+            if grep -q 'url: "Tools_OtherSettings.asp"' "$MENU" 2>/dev/null; then
+                sed -i "/url: \"Tools_OtherSettings.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            else
+                sed -i "/url: \"Advanced_System_Content.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            fi
+            ;;
+        addons)
+            sed -i "/tabName: \"Help & Support\"/i {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            ;;
+        *)
+            if grep -q 'url: "Advanced_NATPassThrough_Content.asp"' "$MENU" 2>/dev/null; then
+                sed -i "/url: \"Advanced_NATPassThrough_Content.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            elif grep -q '{url: "Advanced_WAN_Content.asp"' "$MENU" 2>/dev/null; then
+                sed -i "/{url: \"Advanced_WAN_Content.asp\"/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            elif grep -q 'menuName: "Addons"' "$MENU" 2>/dev/null; then
+                sed -i "/tabName: \"Help & Support\"/i {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            else
+                sed -i "/url: \"Tools_OtherSettings.asp\", tabName:/a {url: \"$WEB_PAGE\", tabName: \"$TAB\"}," "$MENU"
+            fi
+            ;;
+    esac
+}
+
+mount_webui() {
+    nvram get rc_support 2>/dev/null | grep -qw am_addons || return 0
+    [ -f "$PAGE_SRC" ] || return 1
+
+    ( lock_webui; cleanup_legacy_ui )
+
+    find_page
+    if [ -n "$WEB_PAGE" ] && [ -f "$WEBROOT/$WEB_PAGE" ] && \
+       [ "$(md5sum < "$PAGE_SRC" 2>/dev/null)" = "$(md5sum < "$WEBROOT/$WEB_PAGE" 2>/dev/null)" ] && \
+       [ "$(sed -n '1p' "$WEBROOT/${WEB_PAGE%.asp}.title" 2>/dev/null)" = "$TITLE" ] && \
+       menu_in_location; then
+        write_status
+        return 0
+    fi
+
+    if [ -x /jffs/scripts/scmerlin ]; then
+        attempts=0
+        while [ "$attempts" -lt 15 ] && ! grep -q 'menuName: "Addons"' "$MENU" 2>/dev/null; do
+            sleep 1
+            attempts=$((attempts + 1))
+        done
+    fi
+
+    lock_webui
+
+    find_page
+    if [ -z "$WEB_PAGE" ]; then
+        am_webui_page="none"
+        am_get_webui_page "$PAGE_SRC"
+        if [ "$am_webui_page" = "none" ]; then
+            logger -t asus-fullcone-nat1 'No free Addons WebUI page' 2>/dev/null || true
+            return 1
+        fi
+        WEB_PAGE=$am_webui_page
+    fi
+
+    cp "$PAGE_SRC" "$WEBROOT/$WEB_PAGE" || return 1
+    printf '%s\n' "$TITLE" > "$WEBROOT/${WEB_PAGE%.asp}.title"
+
+    [ -f "$MENU" ] || cp /www/require/modules/menuTree.js "$MENU"
+    remove_menu_entry
+    insert_menu_entry
+    bind_menu
+
+    write_status
+}
+
+remove_webui() {
+    lock_webui
+    cleanup_legacy_ui
+    find_page
+    if [ -n "$WEB_PAGE" ]; then
+        rm -f "$WEBROOT/$WEB_PAGE" "$WEBROOT/${WEB_PAGE%.asp}.title"
+    fi
+    rm -f "$WEBROOT/asus_fullcone_nat1_status.json" "$WEBROOT"/.asus_fullcone_nat1_status.* 2>/dev/null || true
+    [ -f "$MENU" ] || cp /www/require/modules/menuTree.js "$MENU" 2>/dev/null || true
+    remove_menu_entry
+    bind_menu
+}
+
+case "${1:-}" in
+    mount) mount_webui ;;
+    remove) remove_webui ;;
+    refresh) write_status ;;
+    *)
+        echo "Usage: asus-fullcone-nat1-webui {mount|remove|refresh}" >&2
+        exit 1
+        ;;
+esac

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Unit and fake-router tests
+        run: cargo test --locked
+      - name: Release build
+        run: cargo build --release --locked
+      - name: Check embedded UI JavaScript
+        run: ./scripts/check-ui-js.sh
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Shellcheck scripts
+        run: shellcheck -S warning router-ui/asus-fullcone-nat1-webui router-ui/asus-fullcone-nat1-service scripts/build-module.sh scripts/build-extension.sh scripts/install-router.sh scripts/check-ui-js.sh scripts/package-release.sh scripts/install-online.sh
+
+  ui-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Admin page Playwright test
+        run: python tests/ui/test_admin_page.py
+
+  kernel-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+      - name: Build libxt_ASUS_FULLCONE_NAT1.so
+        run: ./scripts/build-extension.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libxt_ASUS_FULLCONE_NAT1
+          path: dist/libxt_ASUS_FULLCONE_NAT1.so
+
+  build-aarch64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - name: Build static aarch64 binary in alpine container
+        run: |
+          docker run --rm --platform linux/arm64 -v "$PWD:/src" -w /src rust:1-alpine \
+            sh -c 'apk add --no-cache gcc musl-dev && cargo build --release --locked'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asus-fullcone-nat1-aarch64
+          path: target/release/asus-fullcone-nat1
