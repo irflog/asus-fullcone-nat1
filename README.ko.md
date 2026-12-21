@@ -5,6 +5,7 @@
 **Asuswrt / Asuswrt-Merlin 3006을 실행하는 ASUS RT-BE86U 및 BE 시리즈 라우터에 네이티브 Full Cone NAT(NAT1) 지원을 제공합니다.**
 
 [![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC-1.0-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/irflog/asus-fullcone-nat1?style=social)](https://github.com/irflog/asus-fullcone-nat1/stargazers)
 [![Kernel module: GPL-2.0](https://img.shields.io/badge/kernel%20module-GPL--2.0-green.svg)](kernel/LICENSE)
 [![Platform: ASUS BE series · aarch64](https://img.shields.io/badge/platform-ASUS%20BE%20series%20%C2%B7%20aarch64-0078D4.svg)](#지원-기기-및-요구사항)
 [![Language: Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](Cargo.toml)
