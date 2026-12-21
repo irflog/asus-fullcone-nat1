@@ -23,6 +23,8 @@
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
 
+사전 빌드된 패키지는 **RT-BE86U + Linux 4.19.294**만 지원합니다. 다른 BE 모델이나 펌웨어에서는 커널 모듈을 직접 빌드한 뒤 `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`(또는 `ASUS_FULLCONE_NAT1_URL`)로 지정하세요.
+
 ![Full Cone(NAT1) WebUI 스크린샷(중국어 간체)](assets/webui-cn.png)
 
 ## 목차
@@ -179,6 +181,8 @@ shellcheck -S warning router-ui/asus-fullcone-nat1-webui router-ui/asus-fullcone
 ```sh
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
+
+사전 빌드된 패키지는 **RT-BE86U + Linux 4.19.294**만 지원합니다. 다른 BE 모델이나 펌웨어에서는 커널 모듈을 직접 빌드한 뒤 `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`(또는 `ASUS_FULLCONE_NAT1_URL`)로 지정하세요.
 
 설치 스크립트는 최신 GitHub Release 압축 파일을 다운로드하고, `.sha256`이 있으면 무결성을 검증한 뒤 바이너리, 커널 모듈, iptables 확장을 `/jffs/fullcone`에 배포하고 `install`을 실행한 다음 Full Cone NAT를 활성화합니다. `ASUS_FULLCONE_NAT1_REPO`, `ASUS_FULLCONE_NAT1_VERSION`, `ASUS_FULLCONE_NAT1_URL`, `ASUS_FULLCONE_NAT1_TARBALL` 환경 변수로 기본값을 덮어쓸 수 있습니다.
 

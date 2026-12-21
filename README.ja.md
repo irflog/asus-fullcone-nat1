@@ -23,6 +23,8 @@
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
 
+プリビルド版は **RT-BE86U + Linux 4.19.294** のみ対応です。他の BE シリーズやファームウェアではカーネルモジュールを自身でビルドし、`ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`（または `ASUS_FULLCONE_NAT1_URL`）で指定してください。
+
 ![Full Cone（NAT1）WebUI スクリーンショット（簡体字中国語）](assets/webui-cn.png)
 
 ## 目次
@@ -179,6 +181,8 @@ shellcheck -S warning router-ui/asus-fullcone-nat1-webui router-ui/asus-fullcone
 ```sh
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
+
+プリビルド版は **RT-BE86U + Linux 4.19.294** のみ対応です。他の BE シリーズやファームウェアではカーネルモジュールを自身でビルドし、`ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`（または `ASUS_FULLCONE_NAT1_URL`）で指定してください。
 
 インストーラーは最新の GitHub Release アーカイブをダウンロードし、`.sha256` があれば検証したうえで、バイナリ、カーネルモジュール、iptables 拡張を `/jffs/fullcone` に配置し、`install` を実行して Full Cone NAT を有効化します。`ASUS_FULLCONE_NAT1_REPO`、`ASUS_FULLCONE_NAT1_VERSION`、`ASUS_FULLCONE_NAT1_URL`、`ASUS_FULLCONE_NAT1_TARBALL` で既定値を上書きできます。
 

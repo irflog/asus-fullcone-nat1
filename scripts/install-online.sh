@@ -48,6 +48,17 @@ is_root() {
     [ "$(id -u 2>/dev/null || echo x)" = "0" ]
 }
 
+verified_platform() {
+    [ "${ASUS_FULLCONE_NAT1_FORCE:-}" = "1" ] && return 0
+    model=$(nvram get productid 2>/dev/null || true)
+    [ -n "$model" ] || model=$(nvram get model 2>/dev/null || true)
+    kernel=$(uname -r 2>/dev/null || true)
+    case "$model:$kernel" in
+        RT-BE86U:4.19.294*) return 0 ;;
+    esac
+    return 1
+}
+
 fetch() {
     url=$1
     out=$2
@@ -61,6 +72,17 @@ fetch() {
 }
 
 is_root || fail "run this installer as root (router admin SSH session)"
+
+if [ -z "$TARBALL" ] && [ -z "$URL" ] && [ "$REPO" = "irflog/asus-fullcone-nat1" ] \
+    && ! verified_platform; then
+    if [ -n "${ASUS_FULLCONE_NAT1_NO_ENABLE:-}" ]; then
+        echo "WARNING: the prebuilt kernel module is for RT-BE86U on Linux 4.19.294;" >&2
+        echo "install continues without enabling. Replace the module and .abi with a" >&2
+        echo "build for this firmware before running enable." >&2
+    else
+        fail "the prebuilt release supports only RT-BE86U on Linux 4.19.294; build xt_ASUS_FULLCONE_NAT1.ko and .abi for this firmware, then rerun with ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz (or ASUS_FULLCONE_NAT1_URL=...). For userspace only, set ASUS_FULLCONE_NAT1_NO_ENABLE=1"
+    fi
+fi
 
 WORK="/tmp/asus-fullcone-nat1-online.$$"
 STAGE="$WORK/stage"

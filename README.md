@@ -23,6 +23,8 @@ Run this command on the router in a root SSH session:
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
 
+The prebuilt release supports only **RT-BE86U on Linux 4.19.294**. Other BE models or firmware versions must build the kernel module themselves and pass the resulting package with `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz` (or `ASUS_FULLCONE_NAT1_URL`).
+
 ![Full Cone (NAT1) WebUI screenshot (Simplified Chinese)](assets/webui-cn.png)
 
 ## Table of Contents
@@ -179,6 +181,8 @@ Run the following command in a root SSH session on the router:
 ```sh
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
+
+The prebuilt release supports only **RT-BE86U on Linux 4.19.294**. Other BE models or firmware versions must build the kernel module themselves and pass the resulting package with `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz` (or `ASUS_FULLCONE_NAT1_URL`).
 
 The installer downloads the latest GitHub Release archive, verifies its `.sha256` checksum when available, deploys the binary, kernel module, and iptables extension into `/jffs/fullcone`, runs `install`, and enables Full Cone NAT. Override defaults with `ASUS_FULLCONE_NAT1_REPO`, `ASUS_FULLCONE_NAT1_VERSION`, `ASUS_FULLCONE_NAT1_URL`, or `ASUS_FULLCONE_NAT1_TARBALL`.
 

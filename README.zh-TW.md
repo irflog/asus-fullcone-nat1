@@ -23,6 +23,8 @@
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
 
+預編譯包僅支援 **RT-BE86U + Linux 4.19.294**。其他 BE 機型或韌體版本需自行編譯核心模組，並透過 `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`（或 `ASUS_FULLCONE_NAT1_URL`）指定自建包。
+
 ![Full Cone（NAT1）後台管理頁面截圖（繁體中文）](assets/webui-cn.png)
 
 ## 目錄
@@ -179,6 +181,8 @@ shellcheck -S warning router-ui/asus-fullcone-nat1-webui router-ui/asus-fullcone
 ```sh
 curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scripts/install-online.sh | sh
 ```
+
+預編譯包僅支援 **RT-BE86U + Linux 4.19.294**。其他 BE 機型或韌體版本需自行編譯核心模組，並透過 `ASUS_FULLCONE_NAT1_TARBALL=/path/to/asus-fullcone-nat1-<version>.tar.gz`（或 `ASUS_FULLCONE_NAT1_URL`）指定自建包。
 
 指令碼會從 GitHub Releases 下載最新發佈包，在提供 `.sha256` 時驗證完整性，將程式、核心模組與 iptables 擴充部署到 `/jffs/fullcone`，接著執行 `install` 並開啟 Full Cone NAT。可使用 `ASUS_FULLCONE_NAT1_REPO`、`ASUS_FULLCONE_NAT1_VERSION`、`ASUS_FULLCONE_NAT1_URL` 或 `ASUS_FULLCONE_NAT1_TARBALL` 環境變數覆寫預設值。
 
