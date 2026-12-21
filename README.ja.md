@@ -4,7 +4,7 @@
 
 **Asuswrt / Asuswrt-Merlin 3006 を搭載した ASUS RT-BE86U および BE シリーズルーターにネイティブな Full Cone NAT（NAT1）サポートを提供します。**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC-1.0-blue.svg)](LICENSE)
 [![Kernel module: GPL-2.0](https://img.shields.io/badge/kernel%20module-GPL--2.0-green.svg)](kernel/LICENSE)
 [![Platform: ASUS BE series · aarch64](https://img.shields.io/badge/platform-ASUS%20BE%20series%20%C2%B7%20aarch64-0078D4.svg)](#対応機種と要件)
 [![Language: Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](Cargo.toml)
@@ -85,7 +85,7 @@ ASUS BE シリーズ（Wi-Fi 7、aarch64 / BCM4916）ルーター向けの Asusw
 |---|---|---|
 | コントローラー／CLI／モニター | `src/` | 単一の Rust バイナリ `asus-fullcone-nat1`：オーケストレーション（`ops.rs`）、iptables とモジュールインターフェース（`firewall.rs`）、ルーター検出（`router.rs`）、設定（`config.rs`）、STUN プローブ（`stun.rs`）、共通ユーティリティ（`util.rs`） |
 | カーネルモジュール | `kernel/xt_ASUS_FULLCONE_NAT1.c` | GPL-2.0 の IPv4 UDP Full Cone xtables ターゲット。マッピングテーブルと proc インターフェースを含む |
-| iptables 拡張 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MIT ライセンスの最小ユーザースペースターゲット。`-j ASUS_FULLCONE_NAT1` をサポート |
+| iptables 拡張 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MITNC-1.0 ライセンスの最小ユーザースペースターゲット。`-j ASUS_FULLCONE_NAT1` をサポート |
 | ルーター WebUI | `router-ui/` | ASP ページ、マウント／ステータススクリプト（`asus-fullcone-nat1-webui`）、service-event ハンドラー（`asus-fullcone-nat1-service`） |
 | ビルド／デプロイスクリプト | `scripts/` | カーネルモジュールと拡張のビルド、UI 構文チェック、リリースパッケージング、ルーターへのデプロイ |
 | テスト | `src/fake_tests.rs`、`tests/ui/` | Rust テスト用のフェイクルーターハーネス、管理ページの Playwright テスト |
@@ -373,8 +373,8 @@ iptables -t nat -I PREROUTING 1 -i <wan> -j ASUS_FULLCONE_NAT1_PRE
 
 ## ライセンス
 
-- ユーザースペースプログラム、WebUI、スクリプト：MIT（`LICENSE`）
-- `kernel/libxt_ASUS_FULLCONE_NAT1.c`（最小 iptables 拡張）：MIT（`LICENSE`）
+- ユーザースペースプログラム、WebUI、スクリプト：MITNC-1.0（`LICENSE`）
+- `kernel/libxt_ASUS_FULLCONE_NAT1.c`（最小 iptables 拡張）：MITNC-1.0（`LICENSE`）
 - `kernel/xt_ASUS_FULLCONE_NAT1.c`（カーネルモジュール）：GPL-2.0（`kernel/LICENSE`）
 
 ## 免責事項

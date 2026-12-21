@@ -4,7 +4,7 @@
 
 **Asuswrt / Asuswrt-Merlin 3006을 실행하는 ASUS RT-BE86U 및 BE 시리즈 라우터에 네이티브 Full Cone NAT(NAT1) 지원을 제공합니다.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC-1.0-blue.svg)](LICENSE)
 [![Kernel module: GPL-2.0](https://img.shields.io/badge/kernel%20module-GPL--2.0-green.svg)](kernel/LICENSE)
 [![Platform: ASUS BE series · aarch64](https://img.shields.io/badge/platform-ASUS%20BE%20series%20%C2%B7%20aarch64-0078D4.svg)](#지원-기기-및-요구사항)
 [![Language: Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](Cargo.toml)
@@ -85,7 +85,7 @@ ASUS BE 시리즈(Wi-Fi 7, aarch64 / BCM4916) 라우터의 Asuswrt / Asuswrt-Mer
 |---|---|---|
 | 컨트롤러 / CLI / 모니터 | `src/` | 단일 Rust 바이너리 `asus-fullcone-nat1`: 오케스트레이션(`ops.rs`), iptables 및 모듈 인터페이스(`firewall.rs`), 라우터 탐지(`router.rs`), 설정(`config.rs`), STUN 프로브(`stun.rs`), 공통 유틸리티(`util.rs`) |
 | 커널 모듈 | `kernel/xt_ASUS_FULLCONE_NAT1.c` | GPL-2.0 IPv4 UDP Full Cone xtables 타깃, 매핑 테이블 및 proc 인터페이스 포함 |
-| iptables 확장 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MIT 최소 사용자 공간 타깃, `-j ASUS_FULLCONE_NAT1` 지원 |
+| iptables 확장 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MITNC-1.0 최소 사용자 공간 타깃, `-j ASUS_FULLCONE_NAT1` 지원 |
 | 라우터 WebUI | `router-ui/` | ASP 페이지, 마운트/상태 스크립트(`asus-fullcone-nat1-webui`), service-event 핸들러(`asus-fullcone-nat1-service`) |
 | 빌드 및 배포 스크립트 | `scripts/` | 커널 모듈 및 확장 빌드, UI 구문 검사, 릴리스 패키징, 라우터 배포 |
 | 테스트 | `src/fake_tests.rs`, `tests/ui/` | Rust 테스트용 가짜 라우터 하네스, 관리 페이지 Playwright 테스트 |
@@ -373,8 +373,8 @@ iptables -t nat -I PREROUTING 1 -i <wan> -j ASUS_FULLCONE_NAT1_PRE
 
 ## 라이선스
 
-- 사용자 공간 프로그램, WebUI, 스크립트: MIT(`LICENSE`)
-- `kernel/libxt_ASUS_FULLCONE_NAT1.c`(최소 iptables 확장): MIT(`LICENSE`)
+- 사용자 공간 프로그램, WebUI, 스크립트: MITNC-1.0(`LICENSE`)
+- `kernel/libxt_ASUS_FULLCONE_NAT1.c`(최소 iptables 확장): MITNC-1.0(`LICENSE`)
 - `kernel/xt_ASUS_FULLCONE_NAT1.c`(커널 모듈): GPL-2.0(`kernel/LICENSE`)
 
 ## 면책 조항

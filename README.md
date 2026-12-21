@@ -4,7 +4,7 @@
 
 **Native Full Cone NAT (NAT1) support for ASUS RT-BE86U and other BE-series routers on Asuswrt / Asuswrt-Merlin 3006.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC-1.0-blue.svg)](LICENSE)
 [![Kernel module: GPL-2.0](https://img.shields.io/badge/kernel%20module-GPL--2.0-green.svg)](kernel/LICENSE)
 [![Platform: ASUS BE series · aarch64](https://img.shields.io/badge/platform-ASUS%20BE%20series%20%C2%B7%20aarch64-0078D4.svg)](#supported-devices-and-requirements)
 [![Language: Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](Cargo.toml)
@@ -85,7 +85,7 @@ ASUS BE-series routers (Wi-Fi 7, aarch64 / BCM4916) running Asuswrt / Asuswrt-Me
 |---|---|---|
 | Controller / CLI / monitor | `src/` | Single Rust binary `asus-fullcone-nat1`: orchestration (`ops.rs`), iptables and module interface (`firewall.rs`), router discovery (`router.rs`), configuration (`config.rs`), STUN probe (`stun.rs`), shared utilities (`util.rs`) |
 | Kernel module | `kernel/xt_ASUS_FULLCONE_NAT1.c` | GPL-2.0 IPv4 UDP Full Cone xtables target with mapping table and proc interface |
-| iptables extension | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MIT minimal userspace target supporting `-j ASUS_FULLCONE_NAT1` |
+| iptables extension | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MITNC-1.0 minimal userspace target supporting `-j ASUS_FULLCONE_NAT1` |
 | Router WebUI | `router-ui/` | ASP page, mount/status script (`asus-fullcone-nat1-webui`), and service-event handler (`asus-fullcone-nat1-service`) |
 | Build and deploy scripts | `scripts/` | Kernel module and extension builds, UI syntax check, release packaging, router deployment |
 | Tests | `src/fake_tests.rs`, `tests/ui/` | Fake-router harness used by Rust tests; Playwright test for the admin page |
@@ -373,8 +373,8 @@ The diagnostic bundle includes status, configuration, module ABI information, NA
 
 ## License
 
-- Userspace program, WebUI, and scripts: MIT (`LICENSE`)
-- `kernel/libxt_ASUS_FULLCONE_NAT1.c` (minimal iptables extension): MIT (`LICENSE`)
+- Userspace program, WebUI, and scripts: MITNC-1.0 (`LICENSE`)
+- `kernel/libxt_ASUS_FULLCONE_NAT1.c` (minimal iptables extension): MITNC-1.0 (`LICENSE`)
 - `kernel/xt_ASUS_FULLCONE_NAT1.c` (kernel module): GPL-2.0 (`kernel/LICENSE`)
 
 ## Disclaimer

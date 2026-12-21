@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Minimal self-written iptables target for ASUS_FULLCONE_NAT1
 // (iptables 1.4.15 / libxtables.so.7, 32-bit ARM soft-float).
 

@@ -2,7 +2,7 @@
 name = "asus-fullcone-nat1"
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
+license-file = "LICENSE"
 description = "ASUS BE-series router Full Cone (NAT1) plugin for Asuswrt / Asuswrt-Merlin 3006"
 
 [[bin]]

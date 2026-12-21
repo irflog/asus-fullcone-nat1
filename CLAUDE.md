@@ -99,7 +99,7 @@ Self-written minimal GPL-2.0 implementation, only for this project's needs:
 
 ### iptables extension (`kernel/libxt_ASUS_FULLCONE_NAT1.c`)
 
-Self-written MIT minimal userspace target: no options, only plain `-j ASUS_FULLCONE_NAT1`, `size`/`userspacesize` = `XT_ALIGN(sizeof(struct nf_nat_ipv4_multi_range_compat))`, registers target name `ASUS_FULLCONE_NAT1`. It is compiled for `armv7a-linux-gnueabi -mfloat-abi=soft` with `-nostdinc`, no libc, and dynamically resolved `xtables_register_target`; keep its target name and size in sync with the kernel module.
+Self-written MITNC-1.0 minimal userspace target: no options, only plain `-j ASUS_FULLCONE_NAT1`, `size`/`userspacesize` = `XT_ALIGN(sizeof(struct nf_nat_ipv4_multi_range_compat))`, registers target name `ASUS_FULLCONE_NAT1`. It is compiled for `armv7a-linux-gnueabi -mfloat-abi=soft` with `-nostdinc`, no libc, and dynamically resolved `xtables_register_target`; keep its target name and size in sync with the kernel module.
 
 ### Router UI (`router-ui/`)
 
@@ -114,5 +114,5 @@ Self-written MIT minimal userspace target: no options, only plain `-j ASUS_FULLC
 - JFFS hooks in `/jffs/scripts/{services-start,nat-start,firewall-start,service-event}` are wrapped by `# >>> asus-fullcone-nat1 >>>` / `# <<< asus-fullcone-nat1 <<<`; preserve unrelated existing router script lines when editing hooks.
 - Watchdog cron entry tag: `asus_fullcone_nat1_watchdog` (`cru a`/`cru d`); monitor PID detection checks `/proc/<pid>/cmdline` contains `monitor`.
 - Kernel config/version snapshots live in `kernel/configs/RT-BE86U-4.19.294.{config,version}` and are used to build the ABI marker fingerprints. Firmware changes require re-capturing both and rebuilding the module.
-- Licensing: userspace, UI, scripts and libxt extension are MIT (`LICENSE`); kernel module is GPL-2.0 (`kernel/LICENSE`). README.md is the main usage reference.
+- Licensing: userspace, UI, scripts and libxt extension are MITNC-1.0 (`LICENSE`); kernel module is GPL-2.0 (`kernel/LICENSE`). README.md is the main usage reference.
 - User-facing CLI and status output is English, with matching `*_en` fields in JSON for the bilingual WebUI; keep both in sync when adding messages.

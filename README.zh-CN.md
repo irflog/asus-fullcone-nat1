@@ -4,7 +4,7 @@
 
 **为运行 Asuswrt / Asuswrt-Merlin 3006 的华硕 RT-BE86U 及 BE 系列路由器提供原生 Full Cone NAT（NAT1）支持。**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC-1.0-blue.svg)](LICENSE)
 [![Kernel module: GPL-2.0](https://img.shields.io/badge/kernel%20module-GPL--2.0-green.svg)](kernel/LICENSE)
 [![Platform: ASUS BE series · aarch64](https://img.shields.io/badge/platform-ASUS%20BE%20series%20%C2%B7%20aarch64-0078D4.svg)](#支持的设备与要求)
 [![Language: Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](Cargo.toml)
@@ -85,7 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/irflog/asus-fullcone-nat1/main/scri
 |---|---|---|
 | 控制器 / CLI / 守护进程 | `src/` | 单个 Rust 二进制 `asus-fullcone-nat1`：流程编排（`ops.rs`）、iptables 与模块接口（`firewall.rs`）、路由器发现（`router.rs`）、配置（`config.rs`）、STUN 探测（`stun.rs`）、通用工具（`util.rs`） |
 | 内核模块 | `kernel/xt_ASUS_FULLCONE_NAT1.c` | GPL-2.0 的 IPv4 UDP Full Cone xtables target，包含映射表与 proc 接口 |
-| iptables 扩展 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MIT 许可的最小用户态 target，支持 `-j ASUS_FULLCONE_NAT1` |
+| iptables 扩展 | `kernel/libxt_ASUS_FULLCONE_NAT1.c` | MITNC-1.0 许可的最小用户态 target，支持 `-j ASUS_FULLCONE_NAT1` |
 | 路由器 WebUI | `router-ui/` | ASP 页面、挂载与状态脚本（`asus-fullcone-nat1-webui`）、service-event 处理脚本（`asus-fullcone-nat1-service`） |
 | 构建与部署脚本 | `scripts/` | 内核模块与扩展构建、UI 语法检查、发布打包、路由器部署 |
 | 测试 | `src/fake_tests.rs`、`tests/ui/` | Rust 测试使用的模拟路由器框架；后台页面 Playwright 测试 |
@@ -373,8 +373,8 @@ iptables -t nat -I PREROUTING 1 -i <wan> -j ASUS_FULLCONE_NAT1_PRE
 
 ## 许可
 
-- 用户态程序、WebUI 与脚本：MIT（`LICENSE`）
-- `kernel/libxt_ASUS_FULLCONE_NAT1.c`（最小 iptables 扩展）：MIT（`LICENSE`）
+- 用户态程序、WebUI 与脚本：MITNC-1.0（`LICENSE`）
+- `kernel/libxt_ASUS_FULLCONE_NAT1.c`（最小 iptables 扩展）：MITNC-1.0（`LICENSE`）
 - `kernel/xt_ASUS_FULLCONE_NAT1.c`（内核模块）：GPL-2.0（`kernel/LICENSE`）
 
 ## 免责声明
