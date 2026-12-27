@@ -1,6 +1,6 @@
 [package]
 name = "asus-fullcone-nat1"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license-file = "LICENSE"
 description = "ASUS BE-series router Full Cone (NAT1) plugin for Asuswrt / Asuswrt-Merlin 3006"
